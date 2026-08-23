@@ -6,15 +6,25 @@
     <title>Pembacaan Skala Jangka Sorong dan Mikrometer Sekrup</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --primary: #38bdf8;
-            --primary-hover: #0ea5e9;
-            --accent-color: #ef4444;
-            --input-bg: #0f172a;
+            --bg-color: #eaf3ff;
+            --card-bg: #ffffff;
+            --text-color: #14355e;
+            --text-muted: #4a6fa5;
+            --border-color: #a9cbf0;
+            --primary: #eab308;
+            --primary-hover: #ca8a04;
+            --accent-color: #dc2626;
+            --input-bg: #dceafd;
+            --svg-bg: #ffffff;
+            --svg-ink: #14355e;
+            --svg-muted: #3b6ea5;
+            --svg-block-bg: #fef9c3;
+            --svg-block-line: #eab308;
+        }
+
+        body, .main-header, .control-panel-side, .simulation-side,
+        .display-panel, .tab-button, .header-btn, .checkbox-container {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
@@ -31,32 +41,190 @@
         }
         
         .main-header {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
             width: 100%;
             max-width: 1300px;
             background-color: var(--card-bg);
-            padding: 12px 20px;
+            padding: 6px 20px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             box-sizing: border-box;
-            border-bottom: 3px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            gap: 10px;
         }
 
         .header-title-text {
-            font-size: 1.1em;
+            font-size: 0.9em;
             font-weight: bold;
             color: var(--text-color);
             margin: 0;
             text-transform: uppercase;
             letter-spacing: 1px;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .title-marquee-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 50%;
+            min-width: 0;
+        }
+
+        .title-marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee-scroll 14s linear infinite reverse;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-self: start;
+            min-width: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-self: center;
+            gap: 6px;
+        }
+
+        .mode-label {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
         }
 
         .header-actions {
             display: flex;
+            align-items: center;
             gap: 8px;
+            justify-self: end;
+        }
+
+        .icon-btn {
+            background-color: var(--border-color);
+            color: var(--text-color);
+            border: none;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            line-height: 1;
+            transition: background-color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        #guide-header-btn {
+            background-color: #fde047;
+            font-size: 1.0em;
+        }
+
+        #guide-header-btn:hover {
+            background-color: #facc15;
+        }
+
+        .hamburger-btn {
+            font-size: 1.25em;
+        }
+
+        .mode-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--input-bg);
+            padding: 2px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        .mode-icon-btn {
+            position: relative;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            width: 28px;
+            height: 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            line-height: 1;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .mode-icon-btn:hover {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+        .mode-icon-btn.active {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        .mode-icon-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .mode-badge {
+            position: absolute;
+            bottom: 1px;
+            right: 2px;
+            font-size: 0.5em;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .marquee-wrap {
+            width: 130px;
+            max-width: 28vw;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.75em;
+            color: var(--text-muted);
+            animation: marquee-scroll 9s linear infinite;
+        }
+
+        @keyframes marquee-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
         }
 
         .header-btn {
@@ -210,6 +378,37 @@
             user-select: none;
         }
 
+        .answer-breakdown {
+            display: flex;
+            gap: 8px;
+        }
+        .answer-item {
+            flex: 1;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 6px 4px;
+            text-align: center;
+        }
+        .answer-item .answer-label {
+            font-size: 0.68em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .answer-item .answer-value {
+            font-size: 1.05em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .answer-item.hidden-value .answer-value {
+            color: transparent;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+            user-select: none;
+        }
+
         .checkbox-container {
             display: flex;
             align-items: center;
@@ -283,13 +482,61 @@
 
         .svg-container {
             width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
             overflow-x: auto;
-            border: 1px solid var(--border-color);
-            background-color: #0b0f19;
+            background-color: var(--svg-bg);
             border-radius: 8px;
             padding-top: 15px;
-            margin-bottom: 12px;
             -webkit-overflow-scrolling: touch;
+            position: relative;
+        }
+
+        /* Kanvas SVG menyesuaikan lebar wadahnya (responsif),
+           menjaga rasio dari viewBox, agar nyaman dilihat
+           di HP (portrait/landscape), tablet, maupun laptop. */
+        .svg-container svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .scale-hint {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            max-width: 90%;
+            background: var(--primary);
+            color: #0f172a;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.35;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .scale-hint.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .instrument-panel {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .instrument-panel .divider {
+            margin: 0;
         }
         svg {
             display: block;
@@ -297,7 +544,7 @@
         }
         text {
             font-family: monospace;
-            fill: #f1f5f9;
+            fill: var(--svg-ink);
             user-select: none;
         }
         
@@ -323,7 +570,7 @@
             display: inline-block;
             padding-left: 100%;
             animation: marquee 30s linear infinite;
-            color: var(--primary);
+            color: #000000;
             font-size: 0.75em;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -332,16 +579,25 @@
             0% { transform: translate(0, 0); }
             100% { transform: translate(-100%, 0); }
         }
+        .footer-datetime {
+            width: 100%;
+            text-align: center;
+            color: #000000;
+            font-size: 0.7em;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+        }
 
         .instructions {
             text-align: left;
-            background: rgba(234, 179, 8, 0.1);
+            background: rgba(220, 38, 38, 0.08);
             padding: 12px 15px;
-            border-left: 4px solid #eab308;
+            border-left: 4px solid var(--accent-color);
             border-radius: 4px;
             font-size: 0.9em;
             line-height: 1.4;
-            color: #fde047;
+            color: var(--accent-color);
         }
         
         .divider {
@@ -356,13 +612,43 @@
                 padding: 5px;
             }
             .main-header {
-                padding: 10px;
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
+                padding: 6px 8px;
+                gap: 5px;
             }
             .header-title-text {
-                font-size: 0.95em;
+                font-size: 0.65em;
+            }
+            .icon-btn {
+                width: 24px;
+                height: 24px;
+                min-width: 24px;
+                font-size: 0.85em;
+            }
+            .mode-switcher {
+                gap: 2px;
+                padding: 2px;
+            }
+            .mode-label {
+                font-size: 0.6em;
+            }
+            .mode-icon-btn {
+                width: 22px;
+                height: 21px;
+            }
+            .mode-icon-btn svg {
+                width: 13px;
+                height: 13px;
+            }
+            .mode-badge {
+                font-size: 0.38em;
+            }
+            .marquee-wrap {
+                width: 60px;
+                max-width: 26vw;
+                height: 24px;
+            }
+            .marquee-text {
+                font-size: 0.6em;
             }
             .simulation-side {
                 padding: 12px;
@@ -389,14 +675,234 @@
             pointer-events: auto;
         }
     </style>
+    <style>
+        /* ==========================================
+           PROTEKSI TAMBAHAN: anti-select, anti-drag,
+           anti-print/screenshot-print
+           ========================================== */
+        html, body, * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        img, svg, canvas {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+            pointer-events: auto;
+        }
+        @media print {
+            body {
+                display: none !important;
+            }
+            body::before {
+                content: "Konten dilindungi dan tidak dapat dicetak.";
+                display: block;
+                text-align: center;
+                padding: 40px;
+                font-size: 1.2em;
+            }
+        }
+    </style>
+    <style>
+        /* ==========================================
+           MODAL: Petunjuk Membaca Skala (di kanvas utama)
+           ========================================== */
+        .sim-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .sim-header-row .header-title {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .guide-btn {
+            background-color: var(--primary);
+            color: #0f172a;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+        .guide-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .guide-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .guide-modal-overlay.open {
+            display: flex;
+        }
+        .guide-modal-box {
+            background: var(--card-bg);
+            color: var(--text-color);
+            width: 100%;
+            max-width: 560px;
+            max-height: 85vh;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .guide-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .guide-modal-header h3 {
+            margin: 0;
+            font-size: 1.05em;
+            letter-spacing: 0.5px;
+        }
+        .guide-close-btn {
+            background: var(--border-color);
+            color: var(--text-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 0.95em;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .guide-close-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        .guide-modal-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 18px 0 18px;
+            flex-shrink: 0;
+        }
+        .guide-tab-btn {
+            flex: 1;
+            background: var(--input-bg);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            padding: 8px 10px;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.85em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .guide-tab-btn.active {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary-hover);
+        }
+        .guide-modal-body {
+            padding: 16px 18px 20px 18px;
+            overflow-y: auto;
+            font-size: 0.92em;
+            line-height: 1.55;
+        }
+        .guide-panel {
+            display: none;
+        }
+        .guide-panel.active {
+            display: block;
+        }
+        .guide-panel h4 {
+            margin: 14px 0 6px 0;
+            color: var(--accent-color);
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .guide-panel h4:first-child {
+            margin-top: 0;
+        }
+        .guide-panel ul, .guide-panel ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .guide-panel li {
+            margin-bottom: 6px;
+        }
+        .guide-example {
+            margin-top: 12px;
+            background: rgba(220, 38, 38, 0.08);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 0.9em;
+            color: var(--accent-color);
+        }
+        .guide-formula {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 10px;
+            background: var(--input-bg);
+            border: 1px dashed var(--accent-color);
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--accent-color);
+        }
+    </style>
 </head>
 <body>
 
 <header class="main-header">
-    <h1 class="header-title-text">Simulasi Alat Ukur Panjang</h1>
+    <div class="header-left">
+        <div class="title-marquee-wrap">
+            <h1 class="header-title-text"><span class="title-marquee-text">Jangka Sorong - Mikrometer Sekrup</span></h1>
+        </div>
+    </div>
+    <div class="header-center">
+        <span class="mode-label">Mode:</span>
+        <div class="mode-switcher" id="mode-switcher">
+            <button class="mode-icon-btn active" id="mode-btn-caliper05" data-tab="sim-caliper05" onclick="openTab(event, 'sim-caliper05')" aria-label="Jangka Sorong 0.05 mm" title="Jangka Sorong (0.05 mm)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="2" y="4" width="2" height="14" rx="0.8"/><rect x="2" y="10.2" width="18" height="1.6" rx="0.8"/><rect x="14.5" y="6.5" width="1.8" height="9" rx="0.8"/><rect x="19.5" y="4" width="2" height="14" rx="0.8"/></svg>
+                <span class="mode-badge">0.05</span>
+            </button>
+            <button class="mode-icon-btn" id="mode-btn-caliper10" data-tab="sim-caliper10" onclick="openTab(event, 'sim-caliper10')" aria-label="Jangka Sorong 0.1 mm" title="Jangka Sorong (0.1 mm)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="2" y="4" width="2" height="14" rx="0.8"/><rect x="2" y="10.2" width="18" height="1.6" rx="0.8"/><rect x="14.5" y="6.5" width="1.8" height="9" rx="0.8"/><rect x="19.5" y="4" width="2" height="14" rx="0.8"/></svg>
+                <span class="mode-badge">0.1</span>
+            </button>
+            <button class="mode-icon-btn" id="mode-btn-micro" data-tab="sim-micro" onclick="openTab(event, 'sim-micro')" aria-label="Mikrometer Sekrup" title="Mikrometer Sekrup">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="1.5" y="10.7" width="9.5" height="2.6" rx="1"/><rect x="10.5" y="7.5" width="2.2" height="9" rx="1"/><circle cx="17.5" cy="12" r="5.3"/><circle cx="17.5" cy="12" r="1.8" fill="var(--card-bg)"/></svg>
+            </button>
+        </div>
+    </div>
     <div class="header-actions">
-        <button class="header-btn" id="fullscreen-btn" onclick="toggleFullScreen()">⛶ Full Screen</button>
-        <button class="header-btn btn-exit" onclick="exitApp()">✕ Keluar</button>
+        <button class="icon-btn" id="settings-header-btn" onclick="openSettingsInfo()" aria-label="Pengaturan / Cara Pakai" title="Pengaturan">⚙️</button>
+        <button class="icon-btn" id="guide-header-btn" onclick="openGuideFromHeader()" aria-label="Petunjuk Skala" title="Petunjuk Skala">💡</button>
+        <button class="icon-btn" id="fullscreen-btn" onclick="toggleFullScreen()" aria-label="Full Screen" title="Full Screen">⛶</button>
+        <div class="marquee-wrap">
+            <span class="marquee-text">@Mamat AanS - All Rights Reserved</span>
+        </div>
     </div>
 </header>
 
@@ -404,73 +910,72 @@
 <div id="sim-caliper05" class="tab-content active">
     <div class="scrollable-pane">
         <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: center; flex-wrap: wrap; min-width: 320px;">
-            <div class="control-panel-side">
-                <span class="panel-section-title">Menu Simulasi</span>
-                <div class="tab-container-vertical">
-                    <button class="tab-button active" onclick="openTab(event, 'sim-caliper05')">Jangka Sorong (0.05 mm)</button>
-                    <button class="tab-button" onclick="openTab(event, 'sim-caliper10')">Jangka Sorong (0.1 mm)</button>
-                    <button class="tab-button" onclick="openTab(event, 'sim-micro')">Mikrometer Sekrup</button>
-                </div>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title">Panel Tebak Jawaban</span>
-                <div class="display-panel hidden-value" id="caliper-readout">0.00 mm</div>
-                
-                <label class="checkbox-container">
-                    <input type="checkbox" id="caliper-show-checkbox" onchange="toggleReadout('caliper')">
-                    Tampilkan Hasil Pembacaan
-                </label>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title" style="margin-bottom: 2px;">Panel Geser Skala</span>
-                <div class="slider-columns">
-                    <div class="slider-col">
-                        <span class="panel-section-title">Nonius</span>
-                        <div class="controls">
-                            <button class="btn-ctrl" id="caliper-btn-minus">-</button>
-                            <input type="range" id="caliper-slider" min="0" max="75" step="0.05" value="0">
-                            <button class="btn-ctrl" id="caliper-btn-plus">+</button>
-                        </div>
-                    </div>
-                    <div class="slider-col">
-                        <span class="panel-section-title">Utama</span>
-                        <div class="controls">
-                            <button class="btn-ctrl" id="caliper-main-btn-minus">-</button>
-                            <input type="range" id="caliper-main-slider" min="-50" max="50" step="1" value="0">
-                            <button class="btn-ctrl" id="caliper-main-btn-plus">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="simulation-side">
-                <h2 class="header-title">Jangka Sorong (0.05 mm)</h2>
-                
-                <div class="svg-container">
-                    <svg id="caliper-svg" width="750" height="250" viewBox="0 0 350 250">
-                        <line x1="-200" y1="120" x2="1500" y2="120" stroke="#64748b" stroke-width="2"/>
-                        <g id="caliper-main-group" class="interactive-draggable" transform="translate(0, 0)"></g>
-                        <g id="caliper-vernier-group" class="interactive-draggable" transform="translate(0, 0)">
-                            <rect x="-10" y="121" width="210" height="80" fill="#1e293b" opacity="0.95" />
-                            <line x1="-10" y1="121" x2="200" y2="121" stroke="#475569" stroke-width="1"/>
-                            <g id="caliper-vernier-ticks"></g>
-                        </g>
-                    </svg>
-                </div>
+                <div class="instrument-panel">
+                    <div class="svg-container" id="caliper-svg-container">
+                        <div class="scale-hint" id="caliper-hint">💡 Sentuh &amp; geser Skala Utama atau Skala Nonius langsung pada gambar</div>
+                        <svg id="caliper-svg" viewBox="0 0 350 250" preserveAspectRatio="xMidYMid meet">
+                            <line x1="-200" y1="120" x2="1500" y2="120" stroke="var(--svg-muted)" stroke-width="2"/>
+                            <g id="caliper-main-group" class="interactive-draggable" transform="translate(0, 0)"></g>
+                            <g id="caliper-vernier-group" class="interactive-draggable" transform="translate(0, 0)">
+                                <rect x="-10" y="121" width="210" height="80" fill="var(--svg-block-bg)" opacity="0.95" />
+                                <line x1="-10" y1="121" x2="200" y2="121" stroke="var(--svg-block-line)" stroke-width="1"/>
+                                <g id="caliper-vernier-ticks"></g>
+                            </g>
+                        </svg>
+                    </div>
 
-                <div class="instructions">
-                    <strong>💡 Cara Membaca & Menggeser:</strong>
-                    <ul style="margin-top: 5px; padding-left: 18px; margin-bottom: 0;">
-                        <li>Skala Nonius dan Skala Utama dapat digeser bebas (bisa ditarik/geser dengan mouse/touch atau menggunakan panel kontrol di sebelah kiri).</li>
-                    </ul>
+                    <div class="divider"></div>
+
+                    <span class="panel-section-title">Panel Tebak Jawaban</span>
+                    <div class="answer-breakdown">
+                        <div class="answer-item hidden-value" id="caliper-main-item">
+                            <span class="answer-label">Skala Utama</span>
+                            <span class="answer-value" id="caliper-main-value">0 mm</span>
+                        </div>
+                        <div class="answer-item hidden-value" id="caliper-nonius-item">
+                            <span class="answer-label">Skala Nonius</span>
+                            <span class="answer-value" id="caliper-nonius-value">0.00 mm</span>
+                        </div>
+                    </div>
+                    <div class="display-panel hidden-value" id="caliper-readout">0.00 mm</div>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="caliper-show-checkbox" onchange="toggleReadout('caliper')">
+                        Tampilkan Hasil Pembacaan
+                    </label>
+
+                    <div id="caliper-slider-panel" style="display:none;">
+                        <div class="divider"></div>
+                        <span class="panel-section-title" style="margin-bottom: 2px;">Panel Geser Skala</span>
+                        <div class="slider-columns">
+                            <div class="slider-col">
+                                <span class="panel-section-title">Nonius</span>
+                                <div class="controls">
+                                    <button class="btn-ctrl" id="caliper-btn-minus">-</button>
+                                    <input type="range" id="caliper-slider" min="0" max="75" step="0.05" value="0">
+                                    <button class="btn-ctrl" id="caliper-btn-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="slider-col">
+                                <span class="panel-section-title">Utama</span>
+                                <div class="controls">
+                                    <button class="btn-ctrl" id="caliper-main-btn-minus">-</button>
+                                    <input type="range" id="caliper-main-slider" min="-50" max="50" step="1" value="0">
+                                    <button class="btn-ctrl" id="caliper-main-btn-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="marquee-container">
                     <div class="marquee-content">
-                        Pengembang: Mamat Aan S, M.Pd - SMAN 1 Majalengka 2026 - pengukuran V26
+                        © 2026 Mamat AanS. All Rights Reserved.
                     </div>
+                </div>
+                <div class="footer-datetime">
+                    <span class="live-clock"></span>
                 </div>
             </div>
         </div>
@@ -481,73 +986,72 @@
 <div id="sim-caliper10" class="tab-content">
     <div class="scrollable-pane">
         <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: center; flex-wrap: wrap; min-width: 320px;">
-            <div class="control-panel-side">
-                <span class="panel-section-title">Menu Simulasi</span>
-                <div class="tab-container-vertical">
-                    <button class="tab-button" onclick="openTab(event, 'sim-caliper05')">Jangka Sorong (0.05 mm)</button>
-                    <button class="tab-button active" onclick="openTab(event, 'sim-caliper10')">Jangka Sorong (0.1 mm)</button>
-                    <button class="tab-button" onclick="openTab(event, 'sim-micro')">Mikrometer Sekrup</button>
-                </div>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title">Panel Tebak Jawaban</span>
-                <div class="display-panel hidden-value" id="caliper10-readout">0.0 mm</div>
-                
-                <label class="checkbox-container">
-                    <input type="checkbox" id="caliper10-show-checkbox" onchange="toggleReadout('caliper10')">
-                    Tampilkan Hasil Pembacaan
-                </label>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title" style="margin-bottom: 2px;">Panel Geser Skala</span>
-                <div class="slider-columns">
-                    <div class="slider-col">
-                        <span class="panel-section-title">Nonius</span>
-                        <div class="controls">
-                            <button class="btn-ctrl" id="caliper10-btn-minus">-</button>
-                            <input type="range" id="caliper10-slider" min="0" max="75" step="0.1" value="0">
-                            <button class="btn-ctrl" id="caliper10-btn-plus">+</button>
-                        </div>
-                    </div>
-                    <div class="slider-col">
-                        <span class="panel-section-title">Utama</span>
-                        <div class="controls">
-                            <button class="btn-ctrl" id="caliper10-main-btn-minus">-</button>
-                            <input type="range" id="caliper10-main-slider" min="-50" max="50" step="1" value="0">
-                            <button class="btn-ctrl" id="caliper10-main-btn-plus">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="simulation-side">
-                <h2 class="header-title">Jangka Sorong (0.1 mm)</h2>
-                
-                <div class="svg-container">
-                    <svg id="caliper10-svg" width="750" height="250" viewBox="0 0 350 250">
-                        <line x1="-200" y1="120" x2="1500" y2="120" stroke="#64748b" stroke-width="2"/>
-                        <g id="caliper10-main-group" class="interactive-draggable" transform="translate(0, 0)"></g>
-                        <g id="caliper10-vernier-group" class="interactive-draggable" transform="translate(0, 0)">
-                            <rect x="-10" y="121" width="110" height="80" fill="#1e293b" opacity="0.95" />
-                            <line x1="-10" y1="121" x2="100" y2="121" stroke="#475569" stroke-width="1"/>
-                            <g id="caliper10-vernier-ticks"></g>
-                        </g>
-                    </svg>
-                </div>
+                <div class="instrument-panel">
+                    <div class="svg-container" id="caliper10-svg-container">
+                        <div class="scale-hint" id="caliper10-hint">💡 Sentuh &amp; geser Skala Utama atau Skala Nonius langsung pada gambar</div>
+                        <svg id="caliper10-svg" viewBox="0 0 350 250" preserveAspectRatio="xMidYMid meet">
+                            <line x1="-200" y1="120" x2="1500" y2="120" stroke="var(--svg-muted)" stroke-width="2"/>
+                            <g id="caliper10-main-group" class="interactive-draggable" transform="translate(0, 0)"></g>
+                            <g id="caliper10-vernier-group" class="interactive-draggable" transform="translate(0, 0)">
+                                <rect x="-10" y="121" width="110" height="80" fill="var(--svg-block-bg)" opacity="0.95" />
+                                <line x1="-10" y1="121" x2="100" y2="121" stroke="var(--svg-block-line)" stroke-width="1"/>
+                                <g id="caliper10-vernier-ticks"></g>
+                            </g>
+                        </svg>
+                    </div>
 
-                <div class="instructions">
-                    <strong>💡 Cara Membaca & Menggeser:</strong>
-                    <ul style="margin-top: 5px; padding-left: 18px; margin-bottom: 0;">
-                        <li>Skala utama dan nonius sama-sama fleksibel digeser baik melalui interaksi layar maupun panel kontrol.</li>
-                    </ul>
+                    <div class="divider"></div>
+
+                    <span class="panel-section-title">Panel Tebak Jawaban</span>
+                    <div class="answer-breakdown">
+                        <div class="answer-item hidden-value" id="caliper10-main-item">
+                            <span class="answer-label">Skala Utama</span>
+                            <span class="answer-value" id="caliper10-main-value">0 mm</span>
+                        </div>
+                        <div class="answer-item hidden-value" id="caliper10-nonius-item">
+                            <span class="answer-label">Skala Nonius</span>
+                            <span class="answer-value" id="caliper10-nonius-value">0.0 mm</span>
+                        </div>
+                    </div>
+                    <div class="display-panel hidden-value" id="caliper10-readout">0.0 mm</div>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="caliper10-show-checkbox" onchange="toggleReadout('caliper10')">
+                        Tampilkan Hasil Pembacaan
+                    </label>
+
+                    <div id="caliper10-slider-panel" style="display:none;">
+                        <div class="divider"></div>
+                        <span class="panel-section-title" style="margin-bottom: 2px;">Panel Geser Skala</span>
+                        <div class="slider-columns">
+                            <div class="slider-col">
+                                <span class="panel-section-title">Nonius</span>
+                                <div class="controls">
+                                    <button class="btn-ctrl" id="caliper10-btn-minus">-</button>
+                                    <input type="range" id="caliper10-slider" min="0" max="75" step="0.1" value="0">
+                                    <button class="btn-ctrl" id="caliper10-btn-plus">+</button>
+                                </div>
+                            </div>
+                            <div class="slider-col">
+                                <span class="panel-section-title">Utama</span>
+                                <div class="controls">
+                                    <button class="btn-ctrl" id="caliper10-main-btn-minus">-</button>
+                                    <input type="range" id="caliper10-main-slider" min="-50" max="50" step="1" value="0">
+                                    <button class="btn-ctrl" id="caliper10-main-btn-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="marquee-container">
                     <div class="marquee-content">
-                        Pengembang: Mamat Aan S, M.Pd - SMAN 1 Majalengka 2026 - pengukuran V26
+                        © 2026 Mamat AanS. All Rights Reserved.
                     </div>
+                </div>
+                <div class="footer-datetime">
+                    <span class="live-clock"></span>
                 </div>
             </div>
         </div>
@@ -558,94 +1062,207 @@
 <div id="sim-micro" class="tab-content">
     <div class="scrollable-pane">
         <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: center; flex-wrap: wrap; min-width: 320px;">
-            <div class="control-panel-side">
-                <span class="panel-section-title">Menu Simulasi</span>
-                <div class="tab-container-vertical">
-                    <button class="tab-button" onclick="openTab(event, 'sim-caliper05')">Jangka Sorong (0.05 mm)</button>
-                    <button class="tab-button" onclick="openTab(event, 'sim-caliper10')">Jangka Sorong (0.1 mm)</button>
-                    <button class="tab-button active" onclick="openTab(event, 'sim-micro')">Mikrometer Sekrup</button>
-                </div>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title">Panel Tebak Jawaban</span>
-                <div class="display-panel hidden-value" id="micro-readout">0.00 mm</div>
-                
-                <label class="checkbox-container">
-                    <input type="checkbox" id="micro-show-checkbox" onchange="toggleReadout('micro')">
-                    Tampilkan Hasil Pembacaan
-                </label>
-
-                <div class="divider"></div>
-
-                <span class="panel-section-title" style="margin-bottom: 2px;">Putar Thimble (Skala Putar)</span>
-                <div class="slider-col" style="flex: none;">
-                    <div class="controls">
-                        <button class="btn-ctrl" id="micro-btn-minus">-</button>
-                        <input type="range" id="micro-slider" min="0" max="25" step="0.01" value="0">
-                        <button class="btn-ctrl" id="micro-btn-plus">+</button>
-                    </div>
-                </div>
-            </div>
-
             <div class="simulation-side">
-                <h2 class="header-title">Mikrometer Sekrup (0.01 mm)</h2>
-                
-                <div class="svg-container">
-                    <svg id="micro-svg" width="750" height="270" viewBox="0 0 850 270">
-                        <g id="micro-main-scale">
-                            <line x1="40" y1="135" x2="600" y2="135" stroke="#64748b" stroke-width="2"/>
-                        </g>
-                        <g id="micro-thimble-group" class="interactive-rotatable" transform="translate(50, 0)">
-                            <polygon points="0,85 60,35 600,35 600,235 60,235 0,185" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-                            <line x1="0" y1="85" x2="0" y2="185" stroke="#64748b" stroke-width="2"/>
-                            <line x1="60" y1="35" x2="60" y2="235" stroke="#334155" stroke-width="1"/>
-                            <clipPath id="thimble-clip">
-                                <polygon points="0,85 60,35 600,35 600,235 60,235 0,185" />
-                            </clipPath>
-                            <g id="micro-thimble-ticks" clip-path="url(#thimble-clip)"></g>
-                        </g>
-                    </svg>
-                </div>
+                <div class="instrument-panel">
+                    <div class="svg-container" id="micro-svg-container">
+                        <div class="scale-hint" id="micro-hint">💡 Sentuh &amp; putar Skala Nonius (thimble) langsung pada gambar</div>
+                        <svg id="micro-svg" viewBox="0 0 850 270" preserveAspectRatio="xMidYMid meet">
+                            <g id="micro-main-scale">
+                                <line x1="40" y1="135" x2="600" y2="135" stroke="var(--svg-muted)" stroke-width="2"/>
+                            </g>
+                            <g id="micro-thimble-group" class="interactive-rotatable" transform="translate(50, 0)">
+                                <polygon points="0,85 60,35 600,35 600,235 60,235 0,185" fill="var(--svg-block-bg)" stroke="var(--svg-muted)" stroke-width="2"/>
+                                <line x1="0" y1="85" x2="0" y2="185" stroke="var(--svg-muted)" stroke-width="2"/>
+                                <line x1="60" y1="35" x2="60" y2="235" stroke="var(--border-color)" stroke-width="1"/>
+                                <clipPath id="thimble-clip">
+                                    <polygon points="0,85 60,35 600,35 600,235 60,235 0,185" />
+                                </clipPath>
+                                <g id="micro-thimble-ticks" clip-path="url(#thimble-clip)"></g>
+                            </g>
+                        </svg>
+                    </div>
 
-                <div class="instructions">
-                    <strong>💡 Cara Memutar Thimble:</strong>
-                    <ul style="margin-top: 5px; padding-left: 18px; margin-bottom: 0;">
-                        <li>Seret vertikal pada bagian thimble untuk memutar.</li>
-                    </ul>
+                    <div class="divider"></div>
+
+                    <span class="panel-section-title">Panel Tebak Jawaban</span>
+                    <div class="answer-breakdown">
+                        <div class="answer-item hidden-value" id="micro-main-item">
+                            <span class="answer-label">Skala Utama</span>
+                            <span class="answer-value" id="micro-main-value">0.00 mm</span>
+                        </div>
+                        <div class="answer-item hidden-value" id="micro-nonius-item">
+                            <span class="answer-label">Skala Nonius</span>
+                            <span class="answer-value" id="micro-nonius-value">0.00 mm</span>
+                        </div>
+                    </div>
+                    <div class="display-panel hidden-value" id="micro-readout">0.00 mm</div>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="micro-show-checkbox" onchange="toggleReadout('micro')">
+                        Tampilkan Hasil Pembacaan
+                    </label>
+
+                    <div id="micro-slider-panel" style="display:none;">
+                        <div class="divider"></div>
+                        <span class="panel-section-title" style="margin-bottom: 2px;">Putar Thimble (Skala Putar)</span>
+                        <div class="slider-col" style="flex: none;">
+                            <div class="controls">
+                                <button class="btn-ctrl" id="micro-btn-minus">-</button>
+                                <input type="range" id="micro-slider" min="0" max="25" step="0.01" value="0">
+                                <button class="btn-ctrl" id="micro-btn-plus">+</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="marquee-container">
                     <div class="marquee-content">
-                        Pengembang: Mamat Aan S, M.Pd - SMAN 1 Majalengka 2026 - pengukuran V26
+                        © 2026 Mamat AanS. All Rights Reserved.
                     </div>
+                </div>
+                <div class="footer-datetime">
+                    <span class="live-clock"></span>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+<!-- MODAL: PETUNJUK MEMBACA SKALA (hanya dipicu dari kanvas utama) -->
+<div class="guide-modal-overlay" id="guide-modal-overlay" onclick="closeGuideOnOverlay(event)">
+    <div class="guide-modal-box">
+        <div class="guide-modal-header">
+            <h3>📖 Petunjuk Membaca Skala</h3>
+            <button class="guide-close-btn" onclick="closeGuide()">✕</button>
+        </div>
+        <div class="guide-modal-tabs">
+            <button class="guide-tab-btn active" id="guide-tab-btn-caliper" onclick="switchGuideTab('caliper')">Jangka Sorong</button>
+            <button class="guide-tab-btn" id="guide-tab-btn-micro" onclick="switchGuideTab('micro')">Mikrometer Sekrup</button>
+        </div>
+        <div class="guide-modal-body">
+            <div class="guide-panel active" id="guide-panel-caliper">
+                <h4>Bagian Skala</h4>
+                <ul>
+                    <li><strong>Skala Utama</strong> — skala tetap dalam mm/cm pada rahang tetap.</li>
+                    <li><strong>Skala Nonius (Vernier)</strong> — skala geser yang menempel pada rahang geser. Terdiri dari 10 garis (ketelitian 0,1 mm) atau 20 garis (ketelitian 0,05 mm).</li>
+                </ul>
+                <h4>Langkah Membaca</h4>
+                <ol>
+                    <li>Lihat angka pada <strong>skala utama</strong> yang berada tepat di sebelah kiri (atau berimpit dengan) garis "0" skala nonius. Itulah bagian bilangan bulatnya.</li>
+                    <li>Cari garis pada <strong>skala nonius</strong> yang paling lurus/segaris dengan salah satu garis pada skala utama.</li>
+                    <li>Kalikan nomor garis nonius yang segaris tersebut dengan nilai ketelitian alat (0,05 mm atau 0,1 mm).</li>
+                </ol>
+                <span class="guide-formula">Hasil Ukur = Skala Utama + (Angka Nonius × Ketelitian)</span>
+                <div class="guide-example">
+                    Contoh: skala utama menunjuk 23 mm dan garis nonius ke-4 segaris (ketelitian 0,05 mm) →
+                    23 mm + (4 × 0,05 mm) = <strong>23,20 mm</strong>.
+                </div>
+            </div>
+            <div class="guide-panel" id="guide-panel-micro">
+                <h4>Bagian Skala</h4>
+                <ul>
+                    <li><strong>Skala Utama (Laras/Sleeve)</strong> — garis atas menunjukkan mm penuh, garis bawah menunjukkan tambahan 0,5 mm.</li>
+                    <li><strong>Skala Nonius (Thimble)</strong> — skala putar bernomor 0–50 di sekeliling thimble, tiap garis = 0,01 mm.</li>
+                </ul>
+                <h4>Langkah Membaca</h4>
+                <ol>
+                    <li>Baca <strong>skala utama</strong>: lihat garis terakhir pada laras yang masih tampak di tepi thimble. Jika garis bawah (0,5 mm) sudah terlihat, tambahkan 0,5 mm ke bacaan.</li>
+                    <li>Baca <strong>skala nonius</strong>: lihat angka pada thimble yang segaris dengan garis horizontal (sumbu) skala utama.</li>
+                    <li>Kalikan angka thimble tersebut dengan ketelitian 0,01 mm.</li>
+                </ol>
+                <span class="guide-formula">Hasil Ukur = Skala Utama + (Angka Thimble × 0,01 mm)</span>
+                <div class="guide-example">
+                    Contoh: skala utama menunjuk 5,5 mm dan garis thimble ke-27 segaris →
+                    5,5 mm + (27 × 0,01 mm) = <strong>5,77 mm</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: PENGATURAN / CARA PAKAI (gir header + otomatis saat pertama kali dibuka) -->
+<div class="guide-modal-overlay" id="settings-modal-overlay" onclick="closeSettingsOnOverlay(event)">
+    <div class="guide-modal-box">
+        <div class="guide-modal-header">
+            <h3>⚙️ Pengaturan &amp; Cara Pakai</h3>
+            <button class="guide-close-btn" onclick="closeSettingsInfo()">✕</button>
+        </div>
+        <div class="guide-modal-body">
+            <h4>1. Pilih Mode Simulasi</h4>
+            <p>Gunakan ikon mode di bagian atas (tengah header) untuk berpindah antar simulasi: <strong>Jangka Sorong 0,05 mm</strong>, <strong>Jangka Sorong 0,1 mm</strong>, atau <strong>Mikrometer Sekrup</strong>.</p>
+            <h4>2. Geser Skala Utama &amp; Skala Nonius</h4>
+            <p>Arahkan mouse lalu klik &amp; seret (drag), atau sentuh dan geser dengan jari (touch), langsung pada <strong>skala utama</strong> dan/atau <strong>skala nonius</strong> (thimble) pada gambar alat untuk mengubah posisi/hasil pengukuran.</p>
+            <label class="checkbox-container" style="margin-top: 10px;">
+                <input type="checkbox" id="settings-dont-show-again">
+                Jangan tampilkan lagi saat file dibuka
+            </label>
+        </div>
+    </div>
+</div>
+
 <script>
+    function openSettingsInfo() {
+        document.getElementById('settings-modal-overlay').classList.add('open');
+    }
+
+    function closeSettingsInfo() {
+        document.getElementById('settings-modal-overlay').classList.remove('open');
+        const dontShow = document.getElementById('settings-dont-show-again');
+        if (dontShow && dontShow.checked) {
+            try { localStorage.setItem('jangkamikro_settings_hide', '1'); } catch (err) {}
+        }
+    }
+
+    function closeSettingsOnOverlay(e) {
+        if (e.target.id === 'settings-modal-overlay') {
+            closeSettingsInfo();
+        }
+    }
+
+    function openGuide(type) {
+        document.getElementById('guide-modal-overlay').classList.add('open');
+        switchGuideTab(type);
+    }
+
+    function closeGuide() {
+        document.getElementById('guide-modal-overlay').classList.remove('open');
+    }
+
+    function closeGuideOnOverlay(e) {
+        if (e.target.id === 'guide-modal-overlay') {
+            closeGuide();
+        }
+    }
+
+    function switchGuideTab(type) {
+        document.getElementById('guide-panel-caliper').classList.toggle('active', type === 'caliper');
+        document.getElementById('guide-panel-micro').classList.toggle('active', type === 'micro');
+        document.getElementById('guide-tab-btn-caliper').classList.toggle('active', type === 'caliper');
+        document.getElementById('guide-tab-btn-micro').classList.toggle('active', type === 'micro');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeGuide();
+            closeSettingsInfo();
+        }
+    });
+
     function toggleFullScreen() {
         if (!document.fullscreenElement) {
             document.documentElement.requestFullscreen().catch(err => {
                 alert(`Error: ${err.message}`);
             });
-            document.getElementById('fullscreen-btn').innerText = '⤓ Normal Screen';
+            document.getElementById('fullscreen-btn').innerText = '⤓';
         } else {
             if (document.exitFullscreen) {
                 document.exitFullscreen();
             }
-            document.getElementById('fullscreen-btn').innerText = '⛶ Full Screen';
+            document.getElementById('fullscreen-btn').innerText = '⛶';
         }
     }
 
-    function exitApp() {
-        if (confirm("Apakah Anda ingin keluar dari aplikasi atau menutup halaman ini?")) {
-            window.close();
-            window.location.href = "about:blank";
-        }
-    }
+    let currentActiveTab = 'sim-caliper05';
 
     function openTab(evt, tabId) {
         let tabContents = document.getElementsByClassName("tab-content");
@@ -653,26 +1270,52 @@
             tabContents[i].classList.remove("active");
         }
         
-        let tabButtons = document.getElementsByClassName("tab-button");
-        for (let i = 0; i < tabButtons.length; i++) {
-            if (tabButtons[i].getAttribute('onclick').includes(tabId)) {
-                tabButtons[i].classList.add("active");
+        let modeButtons = document.querySelectorAll('.mode-icon-btn');
+        modeButtons.forEach(btn => {
+            if (btn.getAttribute('data-tab') === tabId) {
+                btn.classList.add("active");
             } else {
-                tabButtons[i].classList.remove("active");
+                btn.classList.remove("active");
             }
-        }
-        
+        });
+
         document.getElementById(tabId).classList.add("active");
+        currentActiveTab = tabId;
     }
+
+    function openGuideFromHeader() {
+        const guideType = currentActiveTab === 'sim-micro' ? 'micro' : 'caliper';
+        openGuide(guideType);
+    }
+
+    function updateLiveClock() {
+        const now = new Date();
+        const tanggal = now.toLocaleDateString('id-ID', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        const jam = now.toLocaleTimeString('id-ID');
+        const teks = tanggal + ' \u2022 ' + jam;
+        document.querySelectorAll('.live-clock').forEach(el => {
+            el.textContent = teks;
+        });
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
 
     function toggleReadout(type) {
         let checkbox = document.getElementById(type + '-show-checkbox');
         let readout = document.getElementById(type + '-readout');
-        if (checkbox.checked) {
-            readout.classList.remove('hidden-value');
-        } else {
-            readout.classList.add('hidden-value');
-        }
+        let mainItem = document.getElementById(type + '-main-item');
+        let nonItem = document.getElementById(type + '-nonius-item');
+        let targets = [readout, mainItem, nonItem];
+        targets.forEach(el => {
+            if (!el) return;
+            if (checkbox.checked) {
+                el.classList.remove('hidden-value');
+            } else {
+                el.classList.add('hidden-value');
+            }
+        });
     }
 
     const ns = "http://www.w3.org/2000/svg";
@@ -680,6 +1323,17 @@
 
     function drawMainScale(groupElement) {
         groupElement.innerHTML = '';
+        // Area sentuh/klik transparan yang lebih luas di sekitar skala utama,
+        // agar mouse/jari tidak harus tepat menyentuh garis skalanya —
+        // cukup berada di area skala utama untuk bisa menggesernya.
+        let hitArea = document.createElementNS(ns, 'rect');
+        hitArea.setAttribute('x', '-50');
+        hitArea.setAttribute('y', '15');
+        hitArea.setAttribute('width', '1650');
+        hitArea.setAttribute('height', '115');
+        hitArea.setAttribute('fill', 'transparent');
+        hitArea.setAttribute('pointer-events', 'all');
+        groupElement.appendChild(hitArea);
         for (let i = 0; i <= 150; i++) {
             let x = i * scaleFactor;
             let y1 = 120, y2 = 100; 
@@ -701,7 +1355,7 @@
             line.setAttribute('y1', y1);
             line.setAttribute('x2', x);
             line.setAttribute('y2', y2);
-            line.setAttribute('stroke', '#94a3b8');
+            line.setAttribute('stroke', 'var(--svg-muted)');
             line.setAttribute('stroke-width', i % 10 === 0 ? '2' : '1.5');
             groupElement.appendChild(line);
         }
@@ -742,7 +1396,7 @@
         line.setAttribute('y1', y1);
         line.setAttribute('x2', x);
         line.setAttribute('y2', y2);
-        line.setAttribute('stroke', '#f1f5f9');
+        line.setAttribute('stroke', 'var(--svg-ink)');
         line.setAttribute('stroke-width', isMajor ? '2' : '1.5');
         line.setAttribute('id', `c05-tick-${i}`); 
         cal05VernierTicks.appendChild(line);
@@ -756,6 +1410,9 @@
         updateCaliper05(cal05Slider.value, false);
     }
 
+    const cal05MainValue = document.getElementById('caliper-main-value');
+    const cal05NoniusValue = document.getElementById('caliper-nonius-value');
+
     function updateCaliper05(value, updateSlider = true) {
         let val = parseFloat(value);
         if (val < 0) val = 0;
@@ -766,12 +1423,17 @@
         cal05VernierGroup.setAttribute('transform', `translate(${totalPos}, 0)`);
         cal05Readout.innerText = val.toFixed(2) + ' mm';
         if (updateSlider) cal05Slider.value = val.toFixed(2);
+
+        let skalaUtama = Math.floor(val);
+        let skalaNonius = Math.round((val - skalaUtama) * 100) / 100;
+        cal05MainValue.innerText = skalaUtama + ' mm';
+        cal05NoniusValue.innerText = skalaNonius.toFixed(2) + ' mm';
         
         let matchIndex = Math.round(((val * 100) % 100) / 5);
         for (let i = 0; i <= 20; i++) {
             let tick = document.getElementById(`c05-tick-${i}`);
             if (tick) {
-                tick.setAttribute('stroke', '#f1f5f9');
+                tick.setAttribute('stroke', 'var(--svg-ink)');
                 tick.setAttribute('stroke-width', i % 2 === 0 ? '2' : '1.5');
             }
         }
@@ -828,7 +1490,7 @@
         line.setAttribute('y1', y1);
         line.setAttribute('x2', x);
         line.setAttribute('y2', y2);
-        line.setAttribute('stroke', '#f1f5f9');
+        line.setAttribute('stroke', 'var(--svg-ink)');
         line.setAttribute('stroke-width', isMajor ? '2' : '1.5');
         line.setAttribute('id', `c10-tick-${i}`); 
         cal10VernierTicks.appendChild(line);
@@ -842,6 +1504,9 @@
         updateCaliper10(cal10Slider.value, false);
     }
 
+    const cal10MainValue = document.getElementById('caliper10-main-value');
+    const cal10NoniusValue = document.getElementById('caliper10-nonius-value');
+
     function updateCaliper10(value, updateSlider = true) {
         let val = parseFloat(value);
         if (val < 0) val = 0;
@@ -852,12 +1517,17 @@
         cal10VernierGroup.setAttribute('transform', `translate(${totalPos}, 0)`);
         cal10Readout.innerText = val.toFixed(1) + ' mm';
         if (updateSlider) cal10Slider.value = val.toFixed(1);
+
+        let skalaUtama10 = Math.floor(val);
+        let skalaNonius10 = Math.round((val - skalaUtama10) * 10) / 10;
+        cal10MainValue.innerText = skalaUtama10 + ' mm';
+        cal10NoniusValue.innerText = skalaNonius10.toFixed(1) + ' mm';
         
         let matchIndex = Math.round((val * 10) % 10);
         for (let i = 0; i <= 10; i++) {
             let tick = document.getElementById(`c10-tick-${i}`);
             if (tick) {
-                tick.setAttribute('stroke', '#f1f5f9');
+                tick.setAttribute('stroke', 'var(--svg-ink)');
                 tick.setAttribute('stroke-width', (i === 0 || i === 5 || i === 10) ? '2' : '1.5');
             }
         }
@@ -898,7 +1568,7 @@
         lineTop.setAttribute('y1', 135);
         lineTop.setAttribute('x2', x);
         lineTop.setAttribute('y2', 100);
-        lineTop.setAttribute('stroke', '#94a3b8');
+        lineTop.setAttribute('stroke', 'var(--svg-muted)');
         lineTop.setAttribute('stroke-width', '1.5');
         microMainScale.appendChild(lineTop);
 
@@ -919,7 +1589,7 @@
             lineBot.setAttribute('y1', 135);
             lineBot.setAttribute('x2', x + (microScaleFactor / 2));
             lineBot.setAttribute('y2', 165);
-            lineBot.setAttribute('stroke', '#94a3b8');
+            lineBot.setAttribute('stroke', 'var(--svg-muted)');
             lineBot.setAttribute('stroke-width', '1.5');
             microMainScale.appendChild(lineBot);
         }
@@ -945,7 +1615,7 @@
             line.setAttribute('y1', y);
             line.setAttribute('x2', isMajor ? '25' : '15');
             line.setAttribute('y2', y);
-            line.setAttribute('stroke', '#f1f5f9');
+            line.setAttribute('stroke', 'var(--svg-ink)');
             line.setAttribute('stroke-width', isMajor ? '2' : '1.5');
             microThimbleTicks.appendChild(line);
             
@@ -961,6 +1631,9 @@
         }
     }
 
+    const microMainValue = document.getElementById('micro-main-value');
+    const microNoniusValue = document.getElementById('micro-nonius-value');
+
     function updateMicro(value, updateSlider = true) {
         let val = parseFloat(value);
         if (val < 0) val = 0;
@@ -971,6 +1644,11 @@
         drawMicroThimbleTicks(val);
         microReadout.innerText = val.toFixed(2) + ' mm';
         if (updateSlider) microSlider.value = val.toFixed(2);
+
+        let skalaUtamaMicro = Math.floor(val * 2) / 2;
+        let skalaNoniusMicro = Math.round((val - skalaUtamaMicro) * 100) / 100;
+        microMainValue.innerText = skalaUtamaMicro.toFixed(2) + ' mm';
+        microNoniusValue.innerText = skalaNoniusMicro.toFixed(2) + ' mm';
     }
 
     microSlider.addEventListener('input', (e) => updateMicro(e.target.value, false));
@@ -1019,8 +1697,21 @@
             let currentX = getClientX(e);
             let currentY = getClientY(e);
 
+            // Kanvas SVG kini responsif (ukuran tampil bisa berbeda dari
+            // koordinat viewBox), jadi delta piksel layar harus dikonversi
+            // dulu ke satuan viewBox agar interaksi geser tetap akurat
+            // di HP (portrait/landscape), tablet, maupun laptop.
+            const svgRoot = el.ownerSVGElement || el.closest('svg');
+            let scaleX = 1, scaleY = 1;
+            if (svgRoot && svgRoot.viewBox && svgRoot.viewBox.baseVal) {
+                const rect = svgRoot.getBoundingClientRect();
+                const vb = svgRoot.viewBox.baseVal;
+                if (rect.width > 0) scaleX = vb.width / rect.width;
+                if (rect.height > 0) scaleY = vb.height / rect.height;
+            }
+
             if (type === 'horizontal') {
-                let deltaX = currentX - startX;
+                let deltaX = (currentX - startX) * scaleX;
                 if (isMain) {
                     let newVal = startVal + deltaX;
                     updateCallback(newVal);
@@ -1029,7 +1720,7 @@
                     updateCallback(newVal);
                 }
             } else {
-                let deltaY = currentY - startY;
+                let deltaY = (currentY - startY) * scaleY;
                 let newVal = startVal - (deltaY / 15); 
                 updateCallback(newVal);
             }
@@ -1053,6 +1744,24 @@
     setupDraggable('caliper10-main-group', updateCaliper10Main, 'horizontal', true, 'caliper10-');
     setupDraggable('caliper10-vernier-group', updateCaliper10, 'horizontal', false, 'caliper10-');
     setupDraggable('micro-thimble-group', updateMicro, 'vertical');
+
+    // ==========================================
+    // HINT: klik area skala -> tampilkan info geser
+    // ==========================================
+    function setupScaleHint(containerId, hintId) {
+        const container = document.getElementById(containerId);
+        const hint = document.getElementById(hintId);
+        if (!container || !hint) return;
+        let hideTimer;
+        container.addEventListener('click', () => {
+            hint.classList.add('show');
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => hint.classList.remove('show'), 2200);
+        });
+    }
+    setupScaleHint('caliper-svg-container', 'caliper-hint');
+    setupScaleHint('caliper10-svg-container', 'caliper10-hint');
+    setupScaleHint('micro-svg-container', 'micro-hint');
 
 
     // ==========================================
@@ -1082,6 +1791,48 @@
             e.preventDefault();
         }
     });
+
+    // Blokir semua elemen gambar/SVG agar tidak bisa di-drag untuk disimpan
+    document.querySelectorAll('img, svg').forEach(el => {
+        el.setAttribute('draggable', 'false');
+        el.addEventListener('dragstart', e => e.preventDefault());
+    });
+
+    // Blokir pemanggilan window.print()
+    try {
+        window.print = function () {
+            return false;
+        };
+    } catch (err) {}
+
+    // Deteksi DevTools terbuka (berdasarkan perubahan ukuran jendela)
+    // Jika terdeteksi, konten akan disamarkan sebagai peringatan tambahan.
+    (function () {
+        const threshold = 160;
+        let devtoolsWarned = false;
+        function checkDevTools() {
+            const widthDiff = window.outerWidth - window.innerWidth;
+            const heightDiff = window.outerHeight - window.innerHeight;
+            if ((widthDiff > threshold || heightDiff > threshold) && !devtoolsWarned) {
+                devtoolsWarned = true;
+                if (window.console && typeof window.console.clear === 'function') {
+                    try { window.console.clear(); } catch (err) {}
+                }
+            } else if (widthDiff <= threshold && heightDiff <= threshold) {
+                devtoolsWarned = false;
+            }
+        }
+        setInterval(checkDevTools, 1500);
+    })();
+
+    // Tampilkan panduan pengaturan otomatis saat file pertama kali dibuka
+    (function () {
+        let hide = false;
+        try { hide = localStorage.getItem('jangkamikro_settings_hide') === '1'; } catch (err) {}
+        if (!hide) {
+            openSettingsInfo();
+        }
+    })();
 </script>
 </body>
 </html>
